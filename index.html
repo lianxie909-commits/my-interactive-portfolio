@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pastel">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aahan Thakur | B.Sc. Microbiology Portfolio — Shoolini University</title>
+  <meta name="description" content="Interactive anime-themed academic & laboratory portfolio of Aahan Thakur, B.Sc. Microbiology (2nd Year, Sem 3) at Shoolini University, Solan." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-Viewport Interactive Anime Battle Stage -->
+  <canvas id="stage-canvas" aria-label="Interactive Anime Battle Stage"></canvas>
+  <div id="stage-overlay-fx" aria-hidden="true"></div>
+
+  <!-- Floating Top Command Bar -->
+  <header class="top-bar" id="top-bar">
+    <a href="#hero" class="brand">
+      <span class="brand-crest">AT</span>
+      <div class="brand-text">
+        <strong>Aahan Thakur</strong>
+        <span>B.Sc. Microbiology • Sem 3</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#academics">Academics</a>
+      <a href="#labs">Lab Arsenal</a>
+      <a href="#fighters">Anime Stage</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hud-controls">
+      <!-- 3 Theme Switcher -->
+      <div class="control-pill" role="group" aria-label="Theme Switcher">
+        <button class="pill-btn active" data-theme-btn="pastel" title="Sakura Pastel Theme">🌸 Pastel</button>
+        <button class="pill-btn" data-theme-btn="dark" title="Shadow Eclipse Dark Theme">🌙 Dark</button>
+        <button class="pill-btn" data-theme-btn="solar" title="Solar Tournament Theme">⚡ Solar</button>
+      </div>
+
+      <!-- Battleground Switcher -->
+      <div class="control-pill" role="group" aria-label="Arena Switcher">
+        <button class="pill-btn active" data-arena-btn="stadium" title="Tournament Stadium Arena">🏟️ Stadium</button>
+        <button class="pill-btn" data-arena-btn="jungle" title="Mystic Bamboo Jungle">🌿 Jungle</button>
+        <button class="pill-btn" data-arena-btn="shrine" title="Astral Torii Shrine">⛩️ Shrine</button>
+      </div>
+
+      <button class="icon-btn" id="btn-sfx" title="Toggle Anime Sound Effects" aria-pressed="false">🔇</button>
+      <button class="icon-btn" id="btn-cinema" title="Toggle Cinema Arena View">🎬 Stage View</button>
+    </div>
+  </header>
+
+  <!-- Exit Cinema Mode Floating Pill -->
+  <button class="cinema-exit hidden" id="btn-exit-cinema">✕ Back to Portfolio</button>
+
+  <!-- Floating Power Dock (Always accessible to trigger anime powers!) -->
+  <aside class="power-dock" id="power-dock" aria-label="Anime Power Controls">
+    <div class="dock-header">
+      <span class="dock-badge">LIVE STAGE CONTROLS</span>
+      <span class="dock-hint">Drag background to orbit • Click powers</span>
+    </div>
+    <div class="power-buttons">
+      <button class="power-btn p-goku" data-power="kamehameha" title="Key 1">
+        <span class="keycap">1</span>
+        <span class="p-info"><strong>Kamehameha</strong><small>Saiyan Beam</small></span>
+      </button>
+      <button class="power-btn p-gojo" data-power="hollowPurple" title="Key 2">
+        <span class="keycap">2</span>
+        <span class="p-info"><strong>Hollow Purple</strong><small>Limitless Void</small></span>
+      </button>
+      <button class="power-btn p-naruto" data-power="rasenshuriken" title="Key 3">
+        <span class="keycap">3</span>
+        <span class="p-info"><strong>Rasenshuriken</strong><small>Spiral Chakra</small></span>
+      </button>
+      <button class="power-btn p-tanjiro" data-power="dragonSlash" title="Key 4">
+        <span class="keycap">4</span>
+        <span class="p-info"><strong>Dragon Slash</strong><small>Sun &amp; Water</small></span>
+      </button>
+      <button class="power-btn p-clash" data-power="clash" title="Key 5">
+        <span class="keycap">5</span>
+        <span class="p-info"><strong>Ultimate Clash</strong><small>Dual Burst</small></span>
+      </button>
+    </div>
+    <div class="dock-footer">
+      <label class="toggle-chip">
+        <input type="checkbox" id="toggle-autobattle" checked />
+        <span>Auto-Sparring</span>
+      </label>
+      <span class="arena-status" id="arena-status">Stadium • Pastel Aura</span>
+    </div>
+  </aside>
+
+  <!-- Main Portfolio Content -->
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero section" id="hero">
+      <div class="hero-card glass-panel">
+        <div class="anime-tag-row">
+          <span class="status-dot"></span>
+          <span class="anime-tag">SHOOLINI UNIVERSITY, SOLAN • SECOND YEAR (SEM 3)</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-sub">Microbiology Scholar &amp; Lab Strategist</span>
+          <span class="title-main">AAHAN THAKUR</span>
+        </h1>
+
+        <p class="hero-desc">
+          Second-year <strong>B.Sc. Microbiology (Semester 3)</strong> undergraduate at
+          <strong>Shoolini University, Solan</strong>. Exploring the unseen universe of microbes,
+          molecular genetics, and biochemical diagnostics with the precision and spirit of an anime protagonist.
+        </p>
+
+        <div class="hero-stats-strip">
+          <div class="stat-pill">
+            <span class="stat-label">Sem 1 SGPA</span>
+            <strong class="stat-val" data-count="9.25">9.25</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Sem 2 SGPA</span>
+            <strong class="stat-val" data-count="9.68">9.68</strong>
+          </div>
+          <div class="stat-pill highlight">
+            <span class="stat-label">Overall CGPA</span>
+            <strong class="stat-val" data-count="9.5">9.5</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Current Track</span>
+            <strong class="stat-val-sm">Sem 3 • Year 2</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#labs" class="btn-primary">🔬 Explore Lab Arsenal</a>
+          <button class="btn-secondary" id="btn-hero-clash">⚡ Trigger Anime Clash</button>
+          <a href="#contact" class="btn-ghost">📞 Connect Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS & RANK SECTION -->
+    <section class="section" id="academics">
+      <div class="section-head">
+        <span class="section-kicker">ACADEMIC POWER LEVEL</span>
+        <h2>Semester Trajectory &amp; Merit Record</h2>
+        <p>Consistent S-Rank performance across foundational biological sciences and laboratory practicals at Shoolini University, Solan.</p>
+      </div>
+
+      <div class="academics-grid">
+        <article class="glass-panel profile-dossier">
+          <div class="dossier-header">
+            <div class="avatar-badge">🧬</div>
+            <div>
+              <h3>Aahan Thakur</h3>
+              <p>B.Sc. Microbiology • 2nd Year (Semester 3)</p>
+              <span class="uni-chip">Shoolini University, Solan (H.P.)</span>
+            </div>
+          </div>
+
+          <div class="dossier-rows">
+            <div class="d-row"><span>Program</span><strong>B.Sc. (Hons.) Microbiology</strong></div>
+            <div class="d-row"><span>Academic Year</span><strong>Second Year — Semester 3</strong></div>
+            <div class="d-row"><span>University</span><strong>Shoolini University, Solan</strong></div>
+            <div class="d-row"><span>Semester 1 SGPA</span><strong>9.25 / 10.0</strong></div>
+            <div class="d-row"><span>Semester 2 SGPA</span><strong>9.68 / 10.0 (+0.43 ↑)</strong></div>
+            <div class="d-row"><span>Overall CGPA</span><strong class="accent-text">9.5 / 10.0</strong></div>
+          </div>
+        </article>
+
+        <article class="glass-panel gpa-analytics">
+          <div class="analytics-head">
+            <h3>SGPA Progression Arc</h3>
+            <span class="rank-seal">RANK: S-TIER</span>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="gpa-chart" viewBox="0 0 420 200" role="img" aria-label="SGPA progression chart from Sem 1 to Overall CGPA">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent-1)" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="var(--accent-1)" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+              <!-- Grid lines -->
+              <line x1="45" y1="30" x2="395" y2="30" class="chart-grid" />
+              <line x1="45" y1="75" x2="395" y2="75" class="chart-grid" />
+              <line x1="45" y1="120" x2="395" y2="120" class="chart-grid" />
+              <line x1="45" y1="165" x2="395" y2="165" class="chart-grid" />
+              <text x="10" y="34" class="chart-axis">10.0</text>
+              <text x="14" y="79" class="chart-axis">9.5</text>
+              <text x="14" y="124" class="chart-axis">9.0</text>
+              <text x="14" y="169" class="chart-axis">8.5</text>
+
+              <!-- Area & Path (8.5 -> 165, 9.0 -> 120, 9.5 -> 75, 10.0 -> 30; scale: 90px per 1.0) -->
+              <!-- Sem 1: 9.25 => y = 97.5 | Sem 2: 9.68 => y = 58.8 | Overall: 9.50 => y = 75 -->
+              <path d="M 85 97.5 L 220 58.8 L 355 75 L 355 165 L 85 165 Z" fill="url(#areaGrad)" />
+              <path d="M 85 97.5 L 220 58.8 L 355 75" fill="none" stroke="var(--accent-1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Interactive Nodes -->
+              <g class="chart-node" data-tip="Sem 1 SGPA: 9.25 — Foundation Biology &amp; General Microbiology">
+                <circle cx="85" cy="97.5" r="8" class="node-ring" />
+                <circle cx="85" cy="97.5" r="4.5" class="node-core" />
+                <text x="85" y="185" text-anchor="middle" class="chart-label">Sem 1</text>
+                <text x="85" y="82" text-anchor="middle" class="chart-val">9.25</text>
+              </g>
+
+              <g class="chart-node" data-tip="Sem 2 SGPA: 9.68 — Microbial Physiology, Biochemistry &amp; Cell Lab">
+                <circle cx="220" cy="58.8" r="8" class="node-ring" />
+                <circle cx="220" cy="58.8" r="4.5" class="node-core" />
+                <text x="220" y="185" text-anchor="middle" class="chart-label">Sem 2</text>
+                <text x="220" y="43" text-anchor="middle" class="chart-val">9.68</text>
+              </g>
+
+              <g class="chart-node" data-tip="Overall CGPA: 9.5 — Entering Sem 3 Molecular &amp; Bacteriology Labs">
+                <circle cx="355" cy="75" r="9" class="node-ring" />
+                <circle cx="355" cy="75" r="5" class="node-core" />
+                <text x="355" y="185" text-anchor="middle" class="chart-label">Overall</text>
+                <text x="355" y="60" text-anchor="middle" class="chart-val">9.5</text>
+              </g>
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip">Hover over any semester node to inspect details.</div>
+          </div>
+
+          <div class="skill-bars">
+            <div class="s-bar">
+              <div class="s-meta"><span>Aseptic Technique &amp; Pure Culture</span><span>97%</span></div>
+              <div class="track"><div class="fill" style="width:97%"></div></div>
+            </div>
+            <div class="s-bar">
+              <div class="s-meta"><span>Microscopy &amp; Differential Staining</span><span>95%</span></div>
+              <div class="track"><div class="fill" style="width:95%"></div></div>
+            </div>
+            <div class="s-bar">
+              <div class="s-meta"><span>Biochemical &amp; Molecular Assays</span><span>94%</span></div>
+              <div class="track"><div class="fill" style="width:94%"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MICROBIOLOGY LABS SECTION -->
+    <section class="section" id="labs">
+      <div class="section-head">
+        <span class="section-kicker">LABORATORY ARSENAL (SEM 1 – SEM 3)</span>
+        <h2>B.Sc. Microbiology Practicals &amp; Simulators</h2>
+        <p>Hands-on wet-lab protocols mastered across Semesters 1 to 3. Click any lab card to launch its interactive virtual bench simulator.</p>
+      </div>
+
+      <div class="lab-filter-row" role="tablist" aria-label="Filter Labs">
+        <button class="filter-chip active" data-lab-filter="all">All Labs (6)</button>
+        <button class="filter-chip" data-lab-filter="sem1">Sem 1</button>
+        <button class="filter-chip" data-lab-filter="sem2">Sem 2</button>
+        <button class="filter-chip" data-lab-filter="sem3">Sem 3</button>
+      </div>
+
+      <div class="labs-grid" id="labs-grid">
+        <!-- Populated by labs.js -->
+      </div>
+    </section>
+
+    <!-- ANIME FIGHTER ROSTER & STAGE CONTROL SECTION -->
+    <section class="section" id="fighters">
+      <div class="section-head">
+        <span class="section-kicker">INTERACTIVE ANIME MULTIVERSE</span>
+        <h2>Choose Your Fighters, Arena &amp; Powers</h2>
+        <p>Switch between Pastel, Dark, and Solar themes—every character unleashes theme-reactive powers in the Tournament Stadium, Mystic Jungle, or Astral Shrine.</p>
+      </div>
+
+      <div class="roster-grid" id="roster-grid">
+        <article class="glass-panel fighter-card" data-fighter="goku">
+          <div class="fighter-emblem" style="--f-col: #ff7b29;">🔥</div>
+          <div class="fighter-badge">SAIYAN WARRIOR</div>
+          <h3>Son Goku</h3>
+          <p>Channels blazing Ki energy. Unleashes a sweeping <strong>Kamehameha Wave</strong> that adapts to Pastel Rose-Gold, Dark Void-Cyan, or Solar Gold.</p>
+          <div class="fighter-actions">
+            <button class="btn-mini trigger-power" data-power="kamehameha">⚡ Fire Kamehameha</button>
+            <button class="btn-mini-ghost set-duelist" data-char="goku">Set on Stage</button>
+          </div>
+        </article>
+
+        <article class="glass-panel fighter-card" data-fighter="gojo">
+          <div class="fighter-emblem" style="--f-col: #9b5de5;">♾️</div>
+          <div class="fighter-badge">LIMITLESS SORCERER</div>
+          <h3>Satoru Gojo</h3>
+          <p>Manipulates spatial infinity. Converges opposing energies into <strong>Hollow Technique: Purple</strong> with orbiting domain rings.</p>
+          <div class="fighter-actions">
+            <button class="btn-mini trigger-power" data-power="hollowPurple">🟣 Cast Hollow Purple</button>
+            <button class="btn-mini-ghost set-duelist" data-char="gojo">Set on Stage</button>
+          </div>
+        </article>
+
+        <article class="glass-panel fighter-card" data-fighter="naruto">
+          <div class="fighter-emblem" style="--f-col: #00bbf9;">🌀</div>
+          <div class="fighter-badge">SHINOBI SAGE</div>
+          <h3>Naruto Uzumaki</h3>
+          <p>Compresses high-velocity chakra. Launches a spinning <strong>Rasenshuriken</strong> that detonates into a spiraling vortex.</p>
+          <div class="fighter-actions">
+            <button class="btn-mini trigger-power" data-power="rasenshuriken">🌀 Throw Rasenshuriken</button>
+            <button class="btn-mini-ghost set-duelist" data-char="naruto">Set on Stage</button>
+          </div>
+        </article>
+
+        <article class="glass-panel fighter-card" data-fighter="tanjiro">
+          <div class="fighter-emblem" style="--f-col: #00f5d4;">⚔️</div>
+          <div class="fighter-badge">BREATHING SWORDSMAN</div>
+          <h3>Tanjiro Kamado</h3>
+          <p>Flows between Water &amp; Sun Breathing. Delivers a radiant <strong>Dragon Slash</strong> arc across the stadium or jungle floor.</p>
+          <div class="fighter-actions">
+            <button class="btn-mini trigger-power" data-power="dragonSlash">🌊 Unleash Dragon Slash</button>
+            <button class="btn-mini-ghost set-duelist" data-char="tanjiro">Set on Stage</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact">
+      <div class="section-head">
+        <span class="section-kicker">TRANSMISSION LINK</span>
+        <h2>Connect With Aahan Thakur</h2>
+        <p>Open to microbiology research internships, lab collaborations, academic projects, and scientific discussions.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="glass-panel contact-info">
+          <h3>Direct Channels</h3>
+          <div class="contact-card-item">
+            <span class="c-icon">📱</span>
+            <div class="c-body">
+              <small>Phone / WhatsApp</small>
+              <a href="tel:+918627857967">+91 8627857967</a>
+            </div>
+            <button class="copy-btn" data-copy="8627857967">Copy</button>
+          </div>
+
+          <div class="contact-card-item">
+            <span class="c-icon">✉️</span>
+            <div class="c-body">
+              <small>University Email</small>
+              <a href="mailto:aahanthakur@shooliniuniversity.com">aahanthakur@shooliniuniversity.com</a>
+            </div>
+            <button class="copy-btn" data-copy="aahanthakur@shooliniuniversity.com">Copy</button>
+          </div>
+
+          <div class="contact-card-item">
+            <span class="c-icon">🏛️</span>
+            <div class="c-body">
+              <small>Campus Location</small>
+              <span>Shoolini University, Solan, Himachal Pradesh</span>
+            </div>
+          </div>
+
+          <div class="download-box">
+            <p>Want the complete portfolio package?</p>
+            <button class="btn-primary" id="btn-export-dossier">📄 Download Interactive Academic Card (.html)</button>
+          </div>
+        </div>
+
+        <form class="glass-panel contact-form" id="contact-form">
+          <h3>Send a Quick Message</h3>
+          <label>
+            <span>Your Name</span>
+            <input type="text" id="msg-name" placeholder="Dr. / Prof. / Recruiter Name" required />
+          </label>
+          <label>
+            <span>Your Email</span>
+            <input type="email" id="msg-email" placeholder="you@organization.com" required />
+          </label>
+          <label>
+            <span>Message / Lab Collaboration</span>
+            <textarea id="msg-body" rows="4" placeholder="Let's collaborate on a microbiology project or internship..." required></textarea>
+          </label>
+          <button type="submit" class="btn-primary">🚀 Transmit Message</button>
+          <p class="form-note" id="form-note">Opens your default mail client or copies formatted message instantly.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 <strong>Aahan Thakur</strong> • B.Sc. Microbiology (2nd Year, Sem 3) • Shoolini University, Solan</p>
+    <p class="footer-sub">Sem 1: 9.25 SGPA • Sem 2: 9.68 SGPA • Overall: 9.5 CGPA</p>
+  </footer>
+
+  <!-- Interactive Lab Simulator Modal -->
+  <div class="modal-backdrop hidden" id="lab-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass-panel">
+      <button class="modal-close" id="modal-close" aria-label="Close Lab Simulator">✕</button>
+      <div class="modal-head">
+        <span class="modal-sem" id="modal-sem">SEMESTER</span>
+        <h3 id="modal-title">Lab Title</h3>
+        <p id="modal-subtitle"></p>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="engine3d.js"></script>
+  <script src="audio.js"></script>
+  <script src="arena.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
